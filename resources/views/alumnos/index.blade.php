@@ -19,41 +19,48 @@
             </x-primary-button>
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="table w-3/4 mx-auto bg-gray-50 dark:bg-gray-300 rounded-lg shadow-md text-center max-h-96 overflow-y-auto">
-                <!-- head -->
-                <thead>
-                <tr class=" text-xl">
-                    <th>Legajo</th>
-                    <th>Nombre/s</th>
-                    <th>Apellido/s</th>
-                    <th>Email</th>
-                    <th>Grupo</th>
-                    <th>Acciones</th>
-                </tr>
-                </thead>
-                <tbody>
-                @foreach($alumnos as $alumno)
-                    <tr>
-                        <td>{{ $alumno->legajo }}</td>
-                        <td>{{ $alumno->nombre }}</td>
-                        <td>{{ $alumno->apellido }}</td>
-                        <td>{{ $alumno->email }}</td>
-                        <td>{{ $alumno->grupo->nombre ?? 'No asignado' }}</td>
-                        <td>
-                            <x-secondary-button class="btn btn-primary">
-                                <a href="{{ route('alumnos.edit', $alumno->id) }}">Editar</a>
-                            </x-secondary-button>
-                            <form action="{{ route('alumnos.destroy', $alumno->id) }}" method="POST" style="display:inline-block;">
-                                @csrf
-                                @method('DELETE')
-                                <x-secondary-button type="submit" class="btn btn-danger">Eliminar</x-secondary-button>
-                            </form>
-                        </td>
+        @if (count($alumnos)>0)
+            <div>
+                <table class="table mx-auto dark:text-black text-white bg-gray-50 dark:bg-gray-300 rounded-lg shadow-md">
+                    <!-- head -->
+                    <thead>
+                    <tr class="text-lg">
+                        <th>Legajo</th>
+                        <th>Nombre/s</th>
+                        <th>Apellido/s</th>
+                        <th>Email</th>
+                        <th>Grupo</th>
+                        <th>Acciones</th>
                     </tr>
-                @endforeach
-                </tbody>
-            </table>
-        </div>
+                    </thead>
+                    <tbody class="">
+                    @foreach($alumnos as $alumno)
+                        <tr class="">
+                            <td>{{ $alumno->legajo }}</td>
+                            <td>{{ $alumno->nombre }}</td>
+                            <td>{{ $alumno->apellido }}</td>
+                            <td>{{ $alumno->email }}</td>
+                            <td>{{ $alumno->grupo->nombre ?? 'No asignado' }}</td>
+                            <td>
+                                <x-secondary-button class="btn btn-primary">
+                                    <a href="{{ route('alumnos.edit', $alumno->id) }}">Editar</a>
+                                </x-secondary-button>
+                                <form action="{{ route('alumnos.destroy', $alumno->id) }}" method="POST" style="display:inline-block;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <x-secondary-button type="submit" class="btn btn-danger">Eliminar</x-secondary-button>
+                                </form>
+                            </td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @else
+            <div class="text-center text-white">
+                <p>No hay alumnos/as para mostrar</p>
+            </div>
+        @endif
+        
     </div>
 </x-app-layout>

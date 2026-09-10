@@ -45,8 +45,9 @@ class GrupoController extends Controller
         $request->validate([
             'nombre' => 'required|string|max:100',
             'descripcion' => 'nullable|string|max:255',
+            'trabajo_practico'=>'required|max:100|string'
         ]);
-
+        
         $grupo->update($request->all());
 
         return redirect()->route('grupos.index')->with('success', 'Grupo actualizado exitosamente.');

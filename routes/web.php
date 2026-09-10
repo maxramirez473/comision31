@@ -5,6 +5,8 @@ use App\Http\Controllers\AlumnoController;
 use App\Http\Controllers\GrupoController;
 use App\Http\Controllers\EvaluacionController;  
 use App\Http\Controllers\EntregaController;
+use App\Models\Alumno;
+use App\Models\Grupo;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -12,7 +14,9 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    $alumnos = Alumno::all();
+    $grupos = Grupo::all();
+    return view('dashboard', compact('alumnos','grupos'));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
