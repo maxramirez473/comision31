@@ -15,6 +15,12 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans text-white">
+        @if (session('error'))
+            <div class="fixed top-4 left-1/2 -translate-x-1/2 rounded bg-red-100 px-4 py-3 text-red-700 shadow" role="alert">
+                {{ session('error') }}
+            </div>
+        @endif
+
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100 dark:bg-gray-900">
             <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white dark:bg-gray-800 shadow-md sm:rounded-lg">
                 <div class="card shadow-sm">

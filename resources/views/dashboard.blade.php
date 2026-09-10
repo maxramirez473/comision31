@@ -7,6 +7,12 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            @if (session('error'))
+                <div class="mb-6 rounded bg-red-100 px-4 py-3 text-red-700 shadow" role="alert">
+                    {{ session('error') }}
+                </div>
+            @endif
+
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg text-center">
                 <div class="p-6 text-2xl text-gray-900 dark:text-gray-100">
                     {{ __("Bienvenido al sistema de Gestión de la comisión - 31") }}
