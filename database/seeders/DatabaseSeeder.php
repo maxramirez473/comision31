@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             GrupoSeeder::class,
             EvaluacionSeeder::class,
-            AlumnoSeeder::class,
+            AlumnoSeeder::class
         ]);
     }
 }
